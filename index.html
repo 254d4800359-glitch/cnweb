@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý Nhóm Học Tập</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      .page-section {
+        display: none;
+      }
+      .page-section.active {
+        display: block;
+      }
+      .carousel-item img {
+        height: 400px;
+        object-fit: cover;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+      <div class="container">
+        <a class="navbar-brand" href="#">Nhóm Học Tập 10 Điểm</a>
+        <div class="collapse navbar-collapse">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" href="#" onclick="switchTab('home')"
+                >Trang Chủ</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#" onclick="switchTab('manage')"
+                >Trang Quản lý</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#" onclick="switchTab('debug')"
+                >Trang Debug</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div id="home" class="page-section active">
+        <h2 class="mb-4">Trang Chủ</h2>
+
+        <div
+          id="libraryCarousel"
+          class="carousel slide mb-5"
+          data-bs-ride="carousel"
+        >
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img
+                src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800"
+                class="d-block w-100"
+                alt="Thư viện 1"
+              />
+            </div>
+            <div class="carousel-item">
+              <img
+                src="https://images.unsplash.com/photo-1568667256549-094345857637?w=800"
+                class="d-block w-100"
+                alt="Thư viện 2"
+              />
+            </div>
+          </div>
+          <button
+            class="carousel-control-prev"
+            type="button"
+            data-bs-target="#libraryCarousel"
+            data-bs-slide="prev"
+          >
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button
+            class="carousel-control-next"
+            type="button"
+            data-bs-target="#libraryCarousel"
+            data-bs-slide="next"
+          >
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+
+        <div class="mb-5 text-center">
+          <h3>Ảnh Chụp Chung Cả Nhóm</h3>
+          <p class="text-muted">(Yêu cầu cá nhân hóa)</p>
+          <img
+            src="https://via.placeholder.com/800x400?text=Thay+A%CC%89nh+Chu%CC%A3p+Nho%CC%81m+Cu%CC%89a+Ba%CC%A3n+Va%CC%80o+D%CC%A3a%CC%82y"
+            class="img-fluid rounded border"
+            alt="Ảnh chụp chung nhóm"
+          />
+        </div>
+
+        <h3>Thành viên nhóm</h3>
+        <div class="row">
+          <div class="col-md-4">
+            <div class="card mb-3">
+              <div class="card-body">
+                <h5 class="card-title">Nguyễn Minh Hiếu</h5>
+                <p class="card-text">Vai trò: Nhóm trưởng</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card mb-3">
+              <div class="card-body">
+                <h5 class="card-title">Vũ Mạnh Dũng</h5>
+                <p class="card-text">Vai trò: Thư ký</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="manage" class="page-section">
+        <h2 class="mb-4">Trang Quản lý Phân công</h2>
+
+        <div
+          id="efficiencyAlert"
+          class="alert alert-success d-none"
+          role="alert"
+        >
+          🎉 Nhóm đang làm việc rất hiệu quả!
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-body">
+            <form id="taskForm" onsubmit="handleFormSubmit(event)">
+              <div class="row mb-3">
+                <div class="col-md-6">
+                  <label class="form-label"
+                    >Mã số sinh viên (Để kiểm tra chẵn/lẻ):</label
+                  >
+                  <input type="text" class="form-control" id="mssv" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Tên thành viên:</label>
+                  <input type="text" class="form-control" id="name" required />
+                </div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-md-6">
+                  <label class="form-label">Nhiệm vụ:</label>
+                  <input type="text" class="form-control" id="task" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Hạn chót:</label>
+                  <input
+                    type="date"
+                    class="form-control"
+                    id="deadline"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Ghi chú:</label>
+                <textarea class="form-control" id="notes" rows="2"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                Thêm Nhiệm Vụ
+              </button>
+              <button
+                type="button"
+                class="btn btn-warning ms-2"
+                onclick="simulateEfficiency()"
+              >
+                Test: Giả lập > 15 Task Hoàn thành
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <table class="table table-bordered table-striped">
+          <thead class="table-dark">
+            <tr>
+              <th>STT</th>
+              <th>MSSV</th>
+              <th>Tên Thành Viên</th>
+              <th>Nhiệm Vụ</th>
+              <th>Hạn Chót</th>
+              <th>Ghi Chú</th>
+              <th>Trạng Thái</th>
+              <th>Hành Động</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="debug" class="page-section">
+        <h2 class="mb-4">Trang Debug</h2>
+
+        <div class="mb-4">
+          <h5>Đoạn mã gốc (Có lỗi):</h5>
+          <pre
+            class="bg-light p-3 border rounded"
+          ><code>function deleteRow(index) {
+ let confirm = confirm("Bạn có chắc muốn xóa?");
+ if (confirm) {
+ listData.splice(index, 0);
+ renderTable();
+ }
+}</code></pre>
+        </div>
+
+        <div>
+          <h5>Đoạn mã đã sửa lỗi hoàn chỉnh:</h5>
+          <pre
+            class="bg-light p-3 border rounded"
+          ><code>function deleteRow(index) {
+ // LỖI 1: Trùng lặp tên biến. Biến 'confirm' trùng tên với hàm confirm() của trình duyệt, 
+ // có thể gây lỗi Uncaught TypeError nếu gọi lại hàm này. => Đổi tên biến thành 'isConfirmed'.
+ let isConfirmed = confirm("Bạn có chắc muốn xóa?"); 
+ 
+ if (isConfirmed) {
+ // LỖI 2: splice(index, 0) nghĩa là "Xóa 0 phần tử bắt đầu từ vị trí index". 
+ // Do đó không có dữ liệu nào bị xóa. => Sửa tham số thứ 2 thành 1 để xóa 1 phần tử.
+ listData.splice(index, 1); 
+ renderTable();
+ }
+}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // ---- ĐIỀU HƯỚNG TAB ----
+      function switchTab(tabId) {
+        document.querySelectorAll(".page-section").forEach((section) => {
+          section.classList.remove("active");
+        });
+        document.getElementById(tabId).classList.add("active");
+
+        document.querySelectorAll(".nav-link").forEach((link) => {
+          link.classList.remove("active");
+        });
+        event.target.classList.add("active");
+      }
+
+      // ---- LOGIC QUẢN LÝ NHÓM ----
+      let listData = [];
+      let completedTasks = 0; // Biến đếm tổng nhiệm vụ đã hoàn thành
+
+      function handleFormSubmit(event) {
+        event.preventDefault(); // Ngăn load lại trang
+
+        // Lấy dữ liệu
+        const mssv = document.getElementById("mssv").value;
+        const name = document.getElementById("name").value;
+        const task = document.getElementById("task").value;
+        const deadline = document.getElementById("deadline").value;
+        const notes = document.getElementById("notes").value;
+
+        const newTask = { mssv, name, task, deadline, notes, isDone: false };
+
+        // RÀNG BUỘC ĐỊNH DANH (MSSV chẵn/lẻ)
+        const lastDigit = parseInt(mssv.slice(-1));
+        if (isNaN(lastDigit)) {
+          alert("Vui lòng nhập MSSV hợp lệ (kết thúc bằng số)!");
+          return;
+        }
+
+        if (lastDigit % 2 !== 0) {
+          // Số lẻ -> Chèn vào ĐẦU bảng
+          listData.unshift(newTask);
+        } else {
+          // Số chẵn -> Chèn vào CUỐI bảng
+          listData.push(newTask);
+        }
+
+        renderTable();
+        document.getElementById("taskForm").reset();
+      }
+
+      function renderTable() {
+        const tbody = document.getElementById("tableBody");
+        tbody.innerHTML = ""; // Xóa dữ liệu cũ
+
+        listData.forEach((item, index) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+                <td>${index + 1}</td>
+                <td>${item.mssv}</td>
+                <td>${item.name}</td>
+                <td>${item.task}</td>
+                <td>${item.deadline}</td>
+                <td>${item.notes}</td>
+                <td>
+                    ${
+                      item.isDone
+                        ? '<span class="badge bg-success">Đã xong</span>'
+                        : `<button class="btn btn-sm btn-success" onclick="markDone(${index})">Hoàn thành</button>`
+                    }
+                </td>
+                <td>
+                    <button class="btn btn-sm btn-danger" onclick="deleteRow(${index})">Xóa</button>
+                </td>
+            `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      // Đánh dấu hoàn thành
+      function markDone(index) {
+        listData[index].isDone = true;
+        completedTasks++;
+        renderTable();
+        checkEfficiency();
+      }
+
+      // Hàm xóa dòng đã sửa lỗi từ Trang Debug
+      function deleteRow(index) {
+        let isConfirmed = confirm("Bạn có chắc muốn xóa?");
+        if (isConfirmed) {
+          // Trừ đi số task hoàn thành nếu task bị xóa đã được hoàn thành
+          if (listData[index].isDone) {
+            completedTasks--;
+          }
+          listData.splice(index, 1);
+          renderTable();
+        }
+      }
+
+      // TÍNH NĂNG BỔ SUNG: Kiểm tra hiệu quả
+      function checkEfficiency() {
+        const alertBox = document.getElementById("efficiencyAlert");
+        if (completedTasks > 15) {
+          alertBox.classList.remove("d-none");
+        } else {
+          alertBox.classList.add("d-none");
+        }
+      }
+
+      // Hàm dùng để test nhanh tính năng "Tổng nhiệm vụ > 15"
+      function simulateEfficiency() {
+        completedTasks = 16;
+        checkEfficiency();
+        alert(
+          "Đã giả lập số nhiệm vụ hoàn thành là 16. Hãy xem thông báo hiện lên!",
+        );
+      }
+    </script>
+  </body>
+</html>
